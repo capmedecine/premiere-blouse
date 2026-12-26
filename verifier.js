@@ -1,6 +1,6 @@
 // Contrôle de dist/ : liens internes, ancres, images, textes vides, titres. Échoue si quelque chose est cassé.
 const fs=require('fs'),path=require('path'),base=(process.env.SITE_BASE??require('./config.json').dossier).replace(/\/$/,''),F=[],B=[];
-const go=d=>fs.readdirSync(d,{withFileTypes:true}).forEach(e=>e.isDirectory()?go(d+'/'+e.name):/html$/.test(e.name)&&F.push(d+'/'+e.name));go('dist');
+const go=d=>fs.readdirSync(d,{withFileTypes:true}).forEach(e=>e.isDirectory()?go(d+'/'+e.name):/html$/.test(e.name)&&!/^google[0-9a-f]+\.html$/.test(e.name)&&F.push(d+'/'+e.name));go('dist');
 const T={},lu={};const doc=f=>lu[f]??=fs.readFileSync(f,'utf8');
 for(const f of F){const h=doc(f),t=h.match(/<title>(.*?)<\/title>/)[1],x=h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,'');
   if(T[t])B.push(`${f} : même titre que ${T[t]}`);T[t]=f;
