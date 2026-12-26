@@ -1,4 +1,4 @@
-# Première Blouse
+# Ma Place en Santé
 
 Site statique : facs de médecine ville par ville, options, prépas, tutorats, études en Europe, actualités.
 Aucune dépendance à installer. Chaque envoi sur `main` publie le site avec GitHub Pages (`.github/workflows/publier.yml`).

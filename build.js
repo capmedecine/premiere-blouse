@@ -43,7 +43,7 @@ const icone='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.
 const NAV=[['/','Carte','ca'],['/classement/','Classement'],['/options/','Options'],['/prepas/','Prépas'],['/europe/','Europe'],['/actus/','Actus'],['/methode/','Méthode','me']];
 const pages=[],ver=Date.now().toString(36);
 const ecrire=(u,{titre,desc,corps,nav,classe,img,ld=[],date,index=true})=>{
-  const robots=C.visible_sur_google&&index?'':'<meta name="robots" content="noindex">',full=site+u,t=u==='/'?titre:`${titre} | ${C.nom}`,im=site+(img||'/img/apercu.jpg');
+  const robots=C.visible_sur_google&&index?'':'<meta name="robots" content="noindex">',full=site+u,t=u==='/'?titre:`${titre} | ${C.nom}`,im=site+(img||'/img/apercu-2.jpg');
   const json=ld.map(x=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...x}).replace(/</g,'\\u003c')}</script>`).join('');
   const h=`<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
