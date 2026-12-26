@@ -1,0 +1,34 @@
+name: Publier le site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: p
+        uses: actions/configure-pages@v5
+      - run: node build.js && node verifier.js
+        env:
+          SITE_URL: ${{ steps.p.outputs.base_url }}
+          SITE_BASE: ${{ steps.p.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: d
+        uses: actions/deploy-pages@v4

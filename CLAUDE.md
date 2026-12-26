@@ -1,0 +1,39 @@
+# Première Blouse
+
+Site statique : facs de médecine ville par ville, options, prépas, tutorats, études en Europe, actualités.
+Aucune dépendance à installer. Chaque envoi sur `main` publie le site avec GitHub Pages (`.github/workflows/publier.yml`).
+
+## Ajouter un article
+Créer `articles/AAAA-MM-JJ-adresse-de-l-article.html` en copiant un article existant :
+
+    titre: …
+    date: 2027-01-18
+    photo: lyon            (une ville de static/img)
+    resume: …
+    source: Nom | https://…   (une ligne par source)
+    ---
+    <p>Texte de l'article…</p><h2>…</h2>
+
+L'article le plus récent passe en premier, tout seul.
+
+## Fabriquer et contrôler
+    node build.js && node verifier.js     # le site est dans dist/
+
+- `src/site.js` : données (facs, LAS, loyers, prépas, tutorats, pays) et gabarits.
+- `build.js` : une page HTML par ville, campus, pays et article, plan du site, balises pour Google.
+- `static/` : styles, script, polices, photos. Le site marche aussi sans JavaScript.
+- `src/carte-des.svg`, `src/carte-mob.svg` : carte déjà dessinée (ordinateur, mobile). À refaire si les pourcentages changent.
+
+## Avant de l'ouvrir au public
+1. Compléter `src/mentions-legales.html` (« À COMPLÉTER »).
+2. Mettre la vraie adresse dans `config.json`.
+3. Passer `visible_sur_google` à `true` : tant que c'est `false`, toutes les pages demandent à Google de ne pas les référencer.
+
+## Règles
+- Pas de chiffre sans source. Le taux d'accès parle de l'entrée en PASS, pas de la réussite, et pas de la qualité d'une fac.
+- Prix des prépas : classement de prix, jamais de qualité. Les taux de réussite annoncés ne sont pas comparables.
+- Europe : la liste `OKP` contient les prix retrouvés sur le site officiel de la fac ; les autres s'affichent « à confirmer ».
+- Si une agence liée à l'éditeur est citée un jour, le lien doit être écrit clairement sur la page.
+- Photos Wikimedia : garder auteur, licence et lien (page Méthode).
+- Textes simples, tutoiement, une idée par page. Ne pas changer le style de la barre du haut.
+- À refaire chaque année : données Parcoursup, prix des prépas, frais en Europe. PASS et LAS sont remplacés par la licence portail santé à la rentrée 2027.
