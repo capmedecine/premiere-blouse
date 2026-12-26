@@ -118,3 +118,5 @@ fs.writeFileSync(O+'/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urls
 fs.writeFileSync(O+'/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${site}/sitemap.xml\n`);
 fs.writeFileSync(O+'/.nojekyll','');
 console.log(pages.length+' pages, '+AR.length+' articles');
+// Preuve de propriété pour Google Search Console : ne pas supprimer
+fs.writeFileSync(path.join(O,'googledaed910e6aae98b8.html'),'google-site-verification: googledaed910e6aae98b8.html');
