@@ -2,5 +2,5 @@
   "nom": "Place en Santé",
   "adresse": "https://place-en-sante.fr",
   "dossier": "",
-  "visible_sur_google": false
+  "visible_sur_google": true
 }
