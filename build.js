@@ -93,7 +93,7 @@ ecrire('/methode/',{titre:'Méthode, sources et crédits photos',desc:"D'où vie
 // ---------- Europe
 for(const x of['m','d']){
   S.set({ex:x});
-  let h=page('europe','zone',[0,1,2],{0:'union-europeenne',1:'hors-ue',2:'revenir'},/<div class="sub">[\s\S]*?<\/div>/,{0:8,1:8});
+  let h=page('europe','zone',[0,1],{0:'union-europeenne',1:'revenir'},/<div class="sub">[\s\S]*?<\/div>/,{0:8});
   h=h.replace(/<button data-x="(\w)" aria-pressed="(\w+)">([\s\S]*?)<\/button>/g,(m,k,p,t)=>`<a class="b" href="@/europe/${k==='d'?'dentaire/':''}"${p==='true'?' aria-current="page"':''}>${t}</a>`).replace(/ id="te"/g,'')
     .replace(/<tr data-k="(pays-[^"]+)">/g,(m,k)=>{const c=EU.find(c=>pk(c)===k),j={};for(const l of['','f','e','l']){const r=calc(c,x,l);if(r.it.length)j[l||'t']=[px(r.lo,r.hi,1),r.lo??1e6]}return`<tr data-k="${k}" data-px='${JSON.stringify(j).replace(/'/g,'&#39;')}'>`});
   if(x==='d')h=h.replace('<h1>Partir étudier en Europe</h1>','<h1>Études dentaires en Europe</h1>').replace(/href="@(\/europe\/[a-z-]+\/)">/g,(m,u)=>u==='/europe/dentaire/'?m:`href="@${u}#dentaire">`);
@@ -103,7 +103,7 @@ for(const c of EU){
   const T=['m','d'].filter(x=>c[x]),ids={m:'medecine',d:'dentaire'};let tete='',corps='',prix='';
   T.forEach((x,i)=>{S.set({pc:c,ex:x});const h=P.pays(),at=h.indexOf('<div class="in"><div class="pan"');prix+=`<div class="px${i?' off':''}" data-pour="${ids[x]}">${h.match(/<div class="px">([\s\S]*?)<\/div>/)[1]}</div>`;if(!i)tete=h.slice(0,at);corps+=sec(ids[x],!i,h.slice(at))});
   tete=tete.replace(/<div class="px">[\s\S]*?<\/div>/,()=>prix);
-  const r=calc(c,T[0],''),dans={'Royaume-Uni':'au Royaume-Uni',Portugal:'au Portugal',Luxembourg:'au Luxembourg',Chypre:'à Chypre',Malte:'à Malte'}[c.n]||'en '+c.n;
+  const r=calc(c,T[0],''),dans={Portugal:'au Portugal',Luxembourg:'au Luxembourg',Chypre:'à Chypre',Malte:'à Malte'}[c.n]||'en '+c.n;
   ecrire(`/europe/${pk(c).slice(5)}/`,{titre:`Étudier la médecine ${dans} : prix et entrée`,desc:`Médecine${c.d?' et dentaire':''} ${dans} : ${r.lo==null?'facs, langue des cours et conditions d’entrée':r.lo===0?'université publique presque gratuite':'à partir de '+px(r.lo,r.lo)+' par an'}. Entrée : ${c.e.charAt(0).toLowerCase()+c.e.slice(1)}.`,nav:'/europe/',img:`/img/${pk(c)}.webp`,corps:liens(onglets(tete,'x',Object.fromEntries(T.map(x=>[x,ids[x]])))+corps),ld:[fil([C.nom,'/'],['Europe','/europe/'],[c.n,`/europe/${pk(c).slice(5)}/`])]});
 }
 
