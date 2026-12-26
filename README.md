@@ -25,7 +25,7 @@ L'article le plus récent passe en premier, tout seul.
 - `src/carte-des.svg`, `src/carte-mob.svg` : carte déjà dessinée (ordinateur, mobile). À refaire si les pourcentages changent.
 
 ## Avant de l'ouvrir au public
-1. Compléter `src/mentions-legales.html` (« À COMPLÉTER »).
+1. Compléter `src/mentions-legales.html` : société en cours d'immatriculation. Ajouter forme juridique, capital, adresse, numéro, e-mail, téléphone et directeur de la publication.
 2. Mettre la vraie adresse dans `config.json`.
 3. Passer `visible_sur_google` à `true` : tant que c'est `false`, toutes les pages demandent à Google de ne pas les référencer.
 
