@@ -30,8 +30,10 @@ L'article le plus récent passe en premier, tout seul.
 3. Passer `visible_sur_google` à `true` : tant que c'est `false`, toutes les pages demandent à Google de ne pas les référencer.
 
 ## Licence portail santé (LPS)
-- `node outils/lps.js` refait `src/lps-2027.json` depuis les données ouvertes de Parcoursup (environ 20 secondes). À relancer vers le 18 janvier 2027, puis de temps en temps jusqu'au 11 mars.
+- `node outils/lps.js` refait `src/lps-2027.json` depuis les données ouvertes de Parcoursup (environ une minute : une lecture par fiche). À relancer vers le 18 janvier 2027, puis de temps en temps jusqu'au 11 mars.
 - `src/lps.js` : page `/licence-portail-sante/` et onglet « LPS 2027 » des villes. Un nouvel établissement ou une nouvelle matière arrête la fabrication avec un message : le ranger dans `G`, `UNI` ou `FAM`.
+- `src/matieres.js` : une page par matière, `/licence-portail-sante/<matière>/` (11 pages). Listes, poids des notes, kiné et critères « essentiels » viennent de `lps-2027.json`, les chances d'entrer sont celles du PASS 2025. Pas de page pour les familles trop petites ou trop mélangées (informatique, ingénieur, Terre, sanitaire et social).
+- `lps-2027.json`, chaque matière : `[nom, numéro de fiche, poids des notes en %, kiné, sciences essentielles, français essentiel]` (1 ou 0).
 - `ATT` : universités qui annoncent une LPS sans fiche Parcoursup (Strasbourg, Brest, Rennes au 1er janvier 2027). Quand leurs fiches sortent, ajouter leur numéro de groupe dans `G` et retirer le bloc de `ATT`.
 - Les pourcentages du site restent ceux du PASS 2025 : il n'existe pas encore de taux pour la LPS.
 

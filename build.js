@@ -1,6 +1,6 @@
 // Fabrique tout le site dans dist/ : node build.js
 // Aucune dépendance. SITE_URL et SITE_BASE remplacent l'adresse et le dossier de config.json (GitHub Pages les fournit).
-const fs=require('fs'),path=require('path'),S=require('./src/site.js'),LPS=require('./src/lps.js'),C=require('./config.json');
+const fs=require('fs'),path=require('path'),S=require('./src/site.js'),LPS=require('./src/lps.js'),MAT=require('./src/matieres.js'),C=require('./config.json');
 const {V,EU,AR,P,W,pk,px,calc,short,cityOf}=S,O='dist';
 const base=(process.env.SITE_BASE??C.dossier).replace(/\/$/,''),site=(process.env.SITE_URL||C.adresse+C.dossier).replace(/\/$/,'');
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -87,7 +87,9 @@ for(const v of V)for(let i=0;i<Math.max(1,v.F.length);i++){
 }
 
 // ---------- licence portail santé, ville par ville
-ecrire('/licence-portail-sante/',{titre:'Licence portail santé 2027 : la liste par ville',desc:`Les ${LPS.total.p} choix de licence portail santé (LPS) sur Parcoursup 2027, ville par ville : matières, campus, portes ouvertes et lien vers chaque fiche.`,nav:'',corps:liens(LPS.page(S.th)),ld:[fil([C.nom,'/'],['Licence portail santé','/licence-portail-sante/'])]});
+ecrire('/licence-portail-sante/',{titre:'Licence portail santé 2027 : la liste par ville',desc:`Les ${LPS.total.p} choix de licence portail santé (LPS) sur Parcoursup 2027, ville par ville : matières, campus, portes ouvertes et lien vers chaque fiche.`,nav:'',corps:liens(LPS.page(S.th,MAT.pastilles())),ld:[fil([C.nom,'/'],['Licence portail santé','/licence-portail-sante/'])]});
+
+for(const m of MAT.M)ecrire(MAT.url(m),{titre:`Licence portail santé ${m.t} : les facs 2027`,desc:`Licence portail santé ${m.t} : les ${m.f.length} choix sur Parcoursup 2027, ville par ville, avec le poids des notes, l'accès kiné et les portes ouvertes.`,nav:'',corps:liens(MAT.corps(m,(k,i)=>'@'+urlVille(k,i))),ld:[fil([C.nom,'/'],['Licence portail santé','/licence-portail-sante/'],[m.n,MAT.url(m)])]});
 
 // ---------- classement, options, prépas, méthode
 ecrire('/classement/',{titre:'Classement des facs de médecine selon l’accès en PASS',desc:"Les 27 facs de médecine classées par la part des candidats qui pouvaient entrer en PASS en 2025, avec le nombre de places et de vœux.",nav:'/classement/',corps:page('classement','lvl',[0,1,2],{0:'accessibles',1:'intermediaires',2:'difficiles'},/<div class="pill" role="group" aria-label="Niveau">[\s\S]*?<\/div>/)});

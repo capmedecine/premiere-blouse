@@ -74,4 +74,4 @@ table{border-collapse:separate;border-spacing:0;background:#fff;border-radius:28
 .pg>.pill,.ch,.fil .pill{justify-content:center}.cit .pc{margin-top:30px!important}.pg>.panel>p:first-of-type{text-align:center;margin-left:auto!important;margin-right:auto!important}.art h1+p{text-align:left;margin-inline:0!important}.pg .panel>label{display:block;max-width:340px;margin:0 auto;font-size:14px}
 @media(max-width:640px){table{padding:6px 14px;border-radius:24px}.pan{border-radius:24px;padding:24px 18px}.pg .qa,.rg{padding:8px 18px;border-radius:24px}.rg{padding-top:22px}.toutes li a{padding:7px 7px 12px}.an{border-radius:24px;padding:22px}.an b{font-size:27px}.toutes h2{margin-top:44px}.cit .tb{flex-wrap:nowrap}}
 .home h1 em,.cit .pc,.facts b,.fa b,.r{color:var(--rose)}.an{background:var(--rose)}.an:hover{background:#a8245c}
-@media print{header,footer,.sub,.tb{display:none}.panel{display:block!important}}
+@media print{header,footer,.sub,.tb{display:none}.panel{display:block!important}}.mt small{margin-left:8px;opacity:.7;font-size:13px}.lb h3 a{text-decoration:none}.lb h3 a:hover{text-decoration:underline}
