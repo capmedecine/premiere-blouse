@@ -42,4 +42,5 @@ L'article le plus récent passe en premier, tout seul.
 - Si une agence liée à l'éditeur est citée un jour, le lien doit être écrit clairement sur la page.
 - Photos Wikimedia : garder auteur, licence et lien (page Méthode).
 - Textes simples, tutoiement, une idée par page. Ne pas changer le style de la barre du haut.
+- Style (refait le 1er janvier 2027) : bleu, rappel du monde médical, et moderne. Couleurs en haut de `static/style.css`, titres en Bricolage Grotesque, textes en Inter. Ne pas revenir aux bruns ni aux titres à empattements.
 - À refaire chaque année : données Parcoursup, prix des prépas, frais en Europe. PASS et LAS sont remplacés par la licence portail santé à la rentrée 2027.
