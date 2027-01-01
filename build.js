@@ -1,6 +1,6 @@
 // Fabrique tout le site dans dist/ : node build.js
 // Aucune dépendance. SITE_URL et SITE_BASE remplacent l'adresse et le dossier de config.json (GitHub Pages les fournit).
-const fs=require('fs'),path=require('path'),S=require('./src/site.js'),C=require('./config.json');
+const fs=require('fs'),path=require('path'),S=require('./src/site.js'),LPS=require('./src/lps.js'),C=require('./config.json');
 const {V,EU,AR,P,W,pk,px,calc,short,cityOf}=S,O='dist';
 const base=(process.env.SITE_BASE??C.dossier).replace(/\/$/,''),site=(process.env.SITE_URL||C.adresse+C.dossier).replace(/\/$/,'');
 const slug=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -27,7 +27,7 @@ const liens=h=>h
   .replace(/<button class="card" data-k="([^"]+)">([\s\S]*?)<\/button>/g,(m,k,t)=>`<a class="card" href="@${url(k)}">${t}</a>`)
   .replace(/<button class="back" data-go="([^"]+)">([\s\S]*?)<\/button>/g,(m,k,t)=>`<a class="back" href="@${url(k)}">${t}</a>`)
   .replace(/<button data-k="([^"]+)">([\s\S]*?)<\/button>/g,(m,k,t)=>`<a class="b" href="@${url(k)}">${t}</a>`)
-  .replace(/href="#(actu-[a-z0-9-]+|methode|prepas|options|europe|classement)"/g,(m,k)=>`href="@${url(k)}"`)
+  .replace(/href="#(actu-[a-z0-9-]+|methode|prepas|options|europe|classement|licence-portail-sante)"/g,(m,k)=>`href="@${url(k)}"`)
   .replace(/<button class="lk" id="m[opeo]">[\s\S]*?<\/button>/g,'')
   .replace(/(src|href)="img\//g,'$1="@/img/')
   .replace(/href="##/g,'href="#');
@@ -66,22 +66,26 @@ fs.rmSync(O,{recursive:true,force:true});fs.cpSync('static',O,{recursive:true});
 // ---------- accueil
 const svg=n=>fs.readFileSync(`src/carte-${n}.svg`,'utf8').replace(/href="@/g,'href="@');
 ecrire('/',{titre:'Facs de médecine : tes chances ville par ville',desc:"Carte des facs de médecine en France : chances d'entrer en PASS, options, licences LAS, prix des prépas et tutorats, loyers. Et les études en Europe.",nav:'/',classe:'peach',ld:[{'@type':'WebSite',name:C.nom,url:site+'/',inLanguage:'fr'}],
-  corps:liens(P.carte()).replace(/<svg id="fr"[\s\S]*?<\/svg>/,()=>svg('des')+svg('mob')).replace(/<option value="([^"]+)">/g,(m,k)=>`<option value="${base}/villes/${k}/">`)+`<div class="in toutes"><h2>Toutes les villes</h2><ul>${V.slice().sort((a,b)=>a.n.localeCompare(b.n,'fr')).map(v=>`<li><a href="@/villes/${v.k}/">Médecine ${{Corse:'en Corse',Antilles:'aux Antilles',Guyane:'en Guyane','Paris et sa région':'à Paris'}[v.n]||'à '+v.n}</a></li>`).join('')}</ul></div>`});
+  corps:liens(P.carte()).replace(/<svg id="fr"[\s\S]*?<\/svg>/,()=>svg('des')+svg('mob')).replace(/<option value="([^"]+)">/g,(m,k)=>`<option value="${base}/villes/${k}/">`)+`<div class="in toutes"><a class="an" href="@/licence-portail-sante/"><span><b>Tu passes le bac en 2027 ?</b>Le PASS disparaît. Regarde quelles matières la licence portail santé propose dans chaque ville.</span><i aria-hidden="true">→</i></a><h2>Étudier la médecine, ville par ville</h2><ul>${V.slice().sort((a,b)=>a.n.localeCompare(b.n,'fr')).map(v=>`<li><a href="@/villes/${v.k}/"><img src="@/img/t/${v.k}.webp" alt="" loading="lazy" width="320" height="220"><span><b>${v.n==='Paris et sa région'?'Paris':v.n}</b>${v.t==null?'Pas de PASS':v.t+' % en PASS'}</span></a></li>`).join('')}</ul></div>`});
 
 // ---------- villes et campus
-const LIB={essentiel:'essentiel',profils:'profils',options:'options',las:'las',prepas:'prepas',proches:'autour'};
+const LIB={essentiel:'essentiel',lps:'licence-portail-sante',profils:'profils',options:'options',las:'las',prepas:'prepas',proches:'autour'};
 for(const v of V)for(let i=0;i<Math.max(1,v.F.length);i++){
-  const d=v.F[i],T=['essentiel','profils','options','las','prepas','proches'].filter(t=>d||/las|prepas|proches/.test(t)).filter(t=>v.p!=='o'||t!=='proches'),ids=Object.fromEntries(T.map(t=>[t,LIB[t]]));
+  const d=v.F[i],T=['essentiel','lps','profils','options','las','prepas','proches'].filter(t=>d||/lps|las|prepas|proches/.test(t)).filter(t=>v.p!=='o'||t!=='proches'),ids=Object.fromEntries(T.map(t=>[t,LIB[t]]));
   S.set({cur:v,tab:i,sub:T[0],all:true});
   let h=P.ville();const at=h.indexOf('<div class="in"><div class="pan"');
   h=onglets(h.slice(0,at),'s',ids).replace(/<button data-t="(\d+)" aria-pressed="(\w+)">([\s\S]*?)<\/button>/g,(m,n,p,t)=>`<a class="b" href="@${urlVille(v.k,n)}"${p==='true'?' aria-current="page"':''}>${t}</a>`)
     +T.map((t,n)=>sec(LIB[t],!n,`<div class="in"><div class="pan">${W[t](v,d)}</div></div>`,{options:' data-lim="6"',las:' data-lim="7"'}[t]||'')).join('');
   const nom=v.n==='Paris et sa région'?'Paris':v.n==='Corse'?'Corse':v.n,lieu=i||/Paris|Antilles/.test(v.n)?short(d):nom;
-  // PASS : Parcours d'accès spécifique santé, LAS : Licence accès santé
-  const titre=!i&&/Paris|Antilles/.test(v.n)?`Médecine ${/Paris/.test(v.n)?'à Paris : les 5 facs':'aux Antilles : les 2 campus'} et leur accès en PASS`:d?`Médecine ${v.n==='Corse'?'en Corse':/Guyane|Guadeloupe|Martinique/.test(lieu)?'en '+lieu:'à '+lieu} : ${d.t} % en PASS`:`Médecine à ${nom} : LAS, tutorat, loyer`;
-  const desc=d?`${lieu} : ${d.t} % des candidats pouvaient entrer en PASS en 2025, pour ${d.p} places. Options, mentions au bac, licences LAS, prix des prépas et du tutorat, loyer.`:`Étudier la médecine à ${nom} : pas de PASS en 2025, l'entrée se fait par la LAS. Matières, places, tutorat, prix des prépas et loyer.`;
+  // titre : « LPS 2027 » d'abord, c'est ce que cherchent les futurs bacheliers ; 60 caractères avec le nom du site si possible
+  const ou=!i&&/Antilles/.test(v.n)?'aux Antilles':v.n==='Corse'?'en Corse':/Guyane|Guadeloupe|Martinique/.test(lieu)?'en '+lieu:!i&&/Paris/.test(v.n)?'à Paris':('à '+lieu).replace(/^à Le /,'au ');
+  const titre=`Médecine ${ou} : LPS 2027 et ${d?'chances':'loyer'}`,L=LPS.deVille(v,d,i).b,nl=L.reduce((s,b)=>s+b.m.length,0);
+  const desc=`${nl?`Licence portail santé ${ou} en 2027 : ${nl>1?nl+' choix de matières':'une matière'}.`:`Étudier la médecine ${ou} : licence portail santé 2027.`} ${d?`En 2025, ${d.t} % des candidats pouvaient entrer en PASS.`:"En 2025, l'entrée se faisait par la LAS."} Prépas, tutorat, loyer.`;
   ecrire(urlVille(v.k,i),{titre,desc,corps:liens(h),nav:'/',img:`/img/${v.k}.webp`,ld:[fil([C.nom,'/'],[v.n,urlVille(v.k,0)],...(i?[[short(d),urlVille(v.k,i)]]:[]))]});
 }
+
+// ---------- licence portail santé, ville par ville
+ecrire('/licence-portail-sante/',{titre:'Licence portail santé 2027 : la liste par ville',desc:`Les ${LPS.total.p} choix de licence portail santé (LPS) sur Parcoursup 2027, ville par ville : matières, campus, portes ouvertes et lien vers chaque fiche.`,nav:'',corps:liens(LPS.page(S.th)),ld:[fil([C.nom,'/'],['Licence portail santé','/licence-portail-sante/'])]});
 
 // ---------- classement, options, prépas, méthode
 ecrire('/classement/',{titre:'Classement des facs de médecine selon l’accès en PASS',desc:"Les 27 facs de médecine classées par la part des candidats qui pouvaient entrer en PASS en 2025, avec le nombre de places et de vœux.",nav:'/classement/',corps:page('classement','lvl',[0,1,2],{0:'accessibles',1:'intermediaires',2:'difficiles'},/<div class="pill" role="group" aria-label="Niveau">[\s\S]*?<\/div>/)});

@@ -29,6 +29,12 @@ L'article le plus récent passe en premier, tout seul.
 2. Mettre la vraie adresse dans `config.json`.
 3. Passer `visible_sur_google` à `true` : tant que c'est `false`, toutes les pages demandent à Google de ne pas les référencer.
 
+## Licence portail santé (LPS)
+- `node outils/lps.js` refait `src/lps-2027.json` depuis les données ouvertes de Parcoursup (environ 20 secondes). À relancer vers le 18 janvier 2027, puis de temps en temps jusqu'au 11 mars.
+- `src/lps.js` : page `/licence-portail-sante/` et onglet « LPS 2027 » des villes. Un nouvel établissement ou une nouvelle matière arrête la fabrication avec un message : le ranger dans `G`, `UNI` ou `FAM`.
+- `ATT` : universités qui annoncent une LPS sans fiche Parcoursup (Strasbourg, Brest, Rennes au 1er janvier 2027). Quand leurs fiches sortent, ajouter leur numéro de groupe dans `G` et retirer le bloc de `ATT`.
+- Les pourcentages du site restent ceux du PASS 2025 : il n'existe pas encore de taux pour la LPS.
+
 ## Règles
 - Pas de chiffre sans source. Le taux d'accès parle de l'entrée en PASS, pas de la réussite, et pas de la qualité d'une fac.
 - Prix des prépas : classement de prix, jamais de qualité. Les taux de réussite annoncés ne sont pas comparables.
