@@ -45,7 +45,7 @@ const NAV=[['/','Carte','ca'],['/classement/','Classement'],['/options/','Option
 const insec=h=>h.replace(/>[^<]+/g,t=>t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'));
 const pages=[],ver=Date.now().toString(36);
 const ecrire=(u,{titre,desc,corps,nav,classe,img,ld=[],date,index=true})=>{
-  const robots=C.visible_sur_google&&index?'':'<meta name="robots" content="noindex">',full=site+u,t=u==='/'?titre:`${titre} | ${C.nom}`,im=site+(img||'/img/apercu-4.jpg');
+  const robots=C.visible_sur_google&&index?'':'<meta name="robots" content="noindex">',full=site+u,t=u==='/'?titre:`${titre} | ${C.nom}`,im=site+(img||'/img/apercu-5.jpg');
   const json=ld.map(x=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...x}).replace(/</g,'\\u003c')}</script>`).join('');
   const h=`<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -53,7 +53,7 @@ const ecrire=(u,{titre,desc,corps,nav,classe,img,ld=[],date,index=true})=>{
 <meta name="theme-color" content="#1550f0"><link rel="canonical" href="${full}"><link rel="icon" href="${icone}">
 <meta property="og:type" content="${date?'article':'website'}"><meta property="og:site_name" content="${C.nom}"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${full}"><meta property="og:image" content="${im}"><meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className='js'</script>
-<link rel="preload" href="@/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="@/fonts.css"><link rel="stylesheet" href="@/style.css?v=${ver}"><script src="@/app.js?v=${ver}" defer></script>${json}</head>
+<link rel="preload" href="@/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="@/fonts.css"><link rel="stylesheet" href="@/style.css?v=${ver}"><script src="@/app.js?v=${ver}" defer></script>${json}</head>
 <body${classe?` class="${classe}"`:''}><a class="skip" href="#v">Aller au contenu</a>
 <header><div class="in"><a class="logo" href="@/">${C.nom}</a><nav aria-label="Menu">${NAV.map(([a,b,c])=>`<a${c?` class="${c}"`:''} href="@${a}"${a===nav?' aria-current="page"':''}>${b}</a>`).join('')}</nav></div></header>
 <main id="v" tabindex="-1">${insec(corps)}</main>
@@ -68,7 +68,7 @@ fs.rmSync(O,{recursive:true,force:true});fs.cpSync('static',O,{recursive:true});
 // ---------- accueil
 const svg=n=>fs.readFileSync(`src/carte-${n}.svg`,'utf8').replace(/href="@/g,'href="@');
 ecrire('/',{titre:'Facs de médecine : tes chances ville par ville',desc:"Carte des facs de médecine en France : chances d'entrer en PASS, options, licences LAS, prix des prépas et tutorats, loyers. Et les études en Europe.",nav:'/',classe:'peach',ld:[{'@type':'WebSite',name:C.nom,url:site+'/',inLanguage:'fr'}],
-  corps:liens(P.carte()).replace(/<svg id="fr"[\s\S]*?<\/svg>/,()=>svg('des')+svg('mob')).replace(/<option value="([^"]+)">/g,(m,k)=>`<option value="${base}/villes/${k}/">`)+`<div class="in toutes"><a class="an" href="@/licence-portail-sante/"><span><b>Tu passes le bac en 2027 ?</b>Le PASS disparaît. Regarde quelles matières la licence portail santé propose dans chaque ville.</span><i aria-hidden="true">→</i></a><h2>Étudier la médecine, ville par ville</h2><ul>${V.slice().sort((a,b)=>a.n.localeCompare(b.n,'fr')).map(v=>`<li><a href="@/villes/${v.k}/"><img src="@/img/t/${v.k}.webp" alt="" loading="lazy" width="320" height="220"><span><b>${v.n==='Paris et sa région'?'Paris':v.n}</b>${v.t==null?'Pas de PASS':v.t+' % en PASS'}</span></a></li>`).join('')}</ul></div>`});
+  corps:liens(P.carte()).replace(/<svg id="fr"[\s\S]*?<\/svg>/,()=>svg('des')+svg('mob')).replace(/<option value="([^"]+)">/g,(m,k)=>`<option value="${base}/villes/${k}/">`)+`<div class="ruban" aria-hidden="true"></div><div class="in toutes"><a class="an" href="@/licence-portail-sante/"><span><b>Tu passes le bac en 2027 ?</b>Le PASS disparaît. Regarde quelles matières la licence portail santé propose dans chaque ville.</span><i aria-hidden="true">→</i></a><h2>Étudier la médecine, ville par ville</h2><ul>${V.slice().sort((a,b)=>a.n.localeCompare(b.n,'fr')).map(v=>`<li><a href="@/villes/${v.k}/"><img src="@/img/t/${v.k}.webp" alt="" loading="lazy" width="320" height="220"><span><b>${v.n==='Paris et sa région'?'Paris':v.n}</b>${v.t==null?'Pas de PASS':v.t+' % en PASS'}</span></a></li>`).join('')}</ul></div>`});
 
 // ---------- villes et campus
 const LIB={essentiel:'essentiel',lps:'licence-portail-sante',profils:'profils',options:'options',las:'las',prepas:'prepas',proches:'autour'};
