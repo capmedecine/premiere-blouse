@@ -39,18 +39,18 @@ const FIN='</div></div>';
 // une page à onglets : la même fonction de rendu, appelée une fois par état
 const page=(route,cle,etats,ids,re,lim)=>{let tete='',corps='';etats.forEach((e,i)=>{S.set({all:true,[cle]:e});const[a,b]=couper(P[route](),re);if(!i)tete=a;const c=b.replace(/<\/div><\/div>$/,'');corps+=sec(ids[e],!i,c.replace(/id="sp"|for="sp"/g,m=>m.replace('sp',`sp-${ids[e]}`)),lim&&lim[e]?` data-lim="${lim[e]}"`:'')});return liens(onglets(tete,{lvl:'l',ot:'ot',pt:'pt',zone:'z'}[cle],ids)+corps+FIN)};
 
-const icone='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1550f0"/><path d="M16 8v16M8 16h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>');
+const icone='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2b2270"/><path d="M16 8v16M8 16h16" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>');
 const NAV=[['/','Carte','ca'],['/classement/','Classement'],['/options/','Options'],['/prepas/','Prépas'],['/europe/','Europe'],['/actus/','Actus'],['/methode/','Méthode','me']];
 // espace insécable avant ? ! : ; dans les textes, pour que le signe ne tombe pas seul à la ligne
 const insec=h=>h.replace(/>[^<]+/g,t=>t.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0'));
 const pages=[],ver=Date.now().toString(36);
 const ecrire=(u,{titre,desc,corps,nav,classe,img,ld=[],date,index=true})=>{
-  const robots=C.visible_sur_google&&index?'':'<meta name="robots" content="noindex">',full=site+u,t=u==='/'?titre:`${titre} | ${C.nom}`,im=site+(img||'/img/apercu-5.jpg');
+  const robots=C.visible_sur_google&&index?'':'<meta name="robots" content="noindex">',full=site+u,t=u==='/'?titre:`${titre} | ${C.nom}`,im=site+(img||'/img/apercu-6.jpg');
   const json=ld.map(x=>`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...x}).replace(/</g,'\\u003c')}</script>`).join('');
   const h=`<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t)}</title><meta name="description" content="${esc(desc)}">${robots}
-<meta name="theme-color" content="#1550f0"><link rel="canonical" href="${full}"><link rel="icon" href="${icone}">
+<meta name="theme-color" content="#2b2270"><link rel="canonical" href="${full}"><link rel="icon" href="${icone}">
 <meta property="og:type" content="${date?'article':'website'}"><meta property="og:site_name" content="${C.nom}"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${esc(titre)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${full}"><meta property="og:image" content="${im}"><meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.className='js'</script>
 <link rel="preload" href="@/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="@/fonts.css"><link rel="stylesheet" href="@/style.css?v=${ver}"><script src="@/app.js?v=${ver}" defer></script>${json}</head>

@@ -42,5 +42,5 @@ L'article le plus récent passe en premier, tout seul.
 - Si une agence liée à l'éditeur est citée un jour, le lien doit être écrit clairement sur la page.
 - Photos Wikimedia : garder auteur, licence et lien (page Méthode).
 - Textes simples, tutoiement, une idée par page. Ne pas changer le style de la barre du haut.
-- Style (refait le 1er janvier 2027) : fond papier `#f2f1ed`, cartes blanches très arrondies sans ombre, boutons pilule, titres fins en Newsreader (graisse 200 à 400), textes en Inter, et un seul accent, le bleu `#1550f0`, pour rappeler le monde médical. Couleurs en haut de `static/style.css`. Ne pas revenir aux bruns et à la pêche. Changer `apercu-N.jpg` de numéro quand l'image de partage change.
+- Style (refait le 1er janvier 2027) : deux couleurs, indigo `#2b2270` et rose `#c22f6d` (pastilles `#ff86b3`), sur fond très clair `#f8f7fc`. Cartes blanches très arrondies sans ombre, boutons pilule, titres fins en Newsreader (graisse 200 à 400), textes en Inter. Couleurs en haut de `static/style.css`. Ne pas revenir aux bruns, à la pêche, ni au crème avec bleu vif. Changer `apercu-N.jpg` de numéro quand l'image de partage change.
 - À refaire chaque année : données Parcoursup, prix des prépas, frais en Europe. PASS et LAS sont remplacés par la licence portail santé à la rentrée 2027.
